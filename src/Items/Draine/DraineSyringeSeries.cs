@@ -10,8 +10,9 @@ namespace more_medicine.Items.Draine
     /// Draine 预装注射器系列的注册逻辑：读取 <see cref="DraineSyringeDefinitions.All"/>，
     /// 逐条校验后交给 <see cref="ItemRegistrar"/>，并生成容器 prefab、语言词条与打空回收。
     ///
-    /// 每条定义只需提供：预装药液（可多选，合计封顶 100 mL）、物品名字、大概价值、
-    /// 简介、Shift 展开的说明内容；容器统一是原版注射器（id <c>syringe</c>）。
+    /// 每条定义只需提供：预装药液（可多选，合计封顶 100 mL）、物品名字、
+    /// 简介、Shift 展开的说明内容；容器统一是原版注射器（id <c>syringe</c>），
+    /// 容器价统一为 <see cref="ContainerValue"/>，药液价由游戏按 Contents 自动叠加。
     ///
     /// 刷新点只有两处，且都由 category = <c>drug</c> 自动覆盖：
     /// 商人库存（8 类随机抽池，要求 value &gt; 0）与医疗物资箱 / 维生仓（按类别抽 ItemLootPool）。
@@ -21,6 +22,14 @@ namespace more_medicine.Items.Draine
     {
         /// <summary>容器：原版空注射器（100 mL）。</summary>
         public const string ContainerId = "syringe";
+
+        /// <summary>
+        /// 容器价格，与游戏原版空注射器的 <c>ItemInfo.value</c>（6）保持一致。
+        /// 预装注射器的 <c>value</c> 只写这一份容器价；内部药液价值由游戏的
+        /// <c>ItemInfo.GetValue</c> / <c>DefaultValue</c> 按 LiquidStack 自动叠加，
+        /// 因此定义表里不再单独填价格，避免重复计价。
+        /// </summary>
+        public const int ContainerValue = 6;
 
         /// <summary>单支封顶容量（mL）。</summary>
         public const float Capacity = 100f;
@@ -56,6 +65,16 @@ namespace more_medicine.Items.Draine
         public static bool IsDraineId(string id)
         {
             return id != null && registeredIds.Contains(id);
+        }
+
+        /// <summary>
+        /// 能否当「注射器」用（向密封西林瓶抽 / 注）：
+        /// 原版空注射器，或本系列批量注册表里任一预装 id。
+        /// 打空后 ConvertToPlainSyringe 会变成 <see cref="ContainerId"/>，仍在此列。
+        /// </summary>
+        public static bool IsSyringeLike(string id)
+        {
+            return !string.IsNullOrEmpty(id) && (id == ContainerId || IsDraineId(id));
         }
 
         /// <summary>把打空的预装注射器就地变回原版空注射器（保留物体本身，可重新灌装）。</summary>
@@ -98,11 +117,6 @@ namespace more_medicine.Items.Draine
                 string.IsNullOrEmpty(def.ManualZh) || string.IsNullOrEmpty(def.ManualEn))
             {
                 return Fail("name / description / manual (zh + en) are all required");
-            }
-
-            if (def.Value <= 0)
-            {
-                return Fail("value must be > 0, or the trader will never stock it");
             }
 
             if (def.Contents == null || def.Contents.Count == 0)
@@ -178,7 +192,8 @@ namespace more_medicine.Items.Draine
                 defaultContents = contents,
                 // 与原版注射器一致：注射小游戏按比例注入。
                 useLimbAction = InjectWithSyringeMinigame,
-                value = def.Value,
+                // 只写容器价；药液价由游戏按 stack 自动叠加。
+                value = ContainerValue,
                 tags = "medicine",
                 rec = new Recognition(4),
             };

@@ -2,6 +2,7 @@ using System.Linq;
 using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
+using more_medicine.Items.Aegis;
 using more_medicine.Items.Draine;
 using more_medicine.Items.Eloxine;
 
@@ -29,6 +30,9 @@ namespace more_medicine
 
             // Draine 预装注射器系列：整张表批量注册（药液 / 名字 / 价值 / 简介 / 说明见定义表）。
             DraineSyringeSeries.Register();
+
+            // Aegis 药用小瓶系列（安瓿瓶 / 西林瓶）：基座 + 批量预灌装 + 开盖 / 存取规则。
+            AegisVialSeries.Register();
 
             // 自检：列出实际挂上的补丁。数量为 0 说明注解写法被 Harmony 静默跳过。
             string patched = string.Join(", ", harmony.GetPatchedMethods()

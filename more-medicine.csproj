@@ -68,6 +68,10 @@
       <HintPath>$(ManagedDir)\UnityEngine.Physics2DModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(ManagedDir)\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine.AnimationModule">
       <HintPath>$(ManagedDir)\UnityEngine.AnimationModule.dll</HintPath>
       <Private>false</Private>
@@ -90,6 +94,12 @@
     <Folder Include="docs\效果加强\" />
     <Folder Include="docs\新效果\" />
     <Folder Include="docs\药物加强\" />
+  </ItemGroup>
+
+  <!-- 物品贴图：SVG 源在 assets/贴图原文件，运行时加载 assets/textures 下的 PNG -->
+  <ItemGroup>
+    <EmbeddedResource Include="assets\textures\*.png" />
+    <None Include="assets\textures\*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
