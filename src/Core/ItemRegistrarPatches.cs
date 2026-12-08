@@ -201,11 +201,18 @@ namespace more_medicine.Core
                 }
                 else
                 {
-                    string hintKey = "eloxine_shifthint";
+                    // 展开提示词条按系列取：先找本物品自己的 <id>_shifthint，
+                    // 没有再退回 Eloxine 注册的共用键（老词条，行为保持不变）。
+                    string hintKey = item.id + "_shifthint";
                     string hint = Locale.GetOther(hintKey);
                     if (string.IsNullOrEmpty(hint) || hint == hintKey)
                     {
-                        return;
+                        hintKey = "eloxine_shifthint";
+                        hint = Locale.GetOther(hintKey);
+                        if (string.IsNullOrEmpty(hint) || hint == hintKey)
+                        {
+                            return;
+                        }
                     }
 
                     __result.Item2 = shortDesc + hint + rest;
