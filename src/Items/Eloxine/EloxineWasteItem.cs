@@ -22,19 +22,20 @@ namespace more_medicine.Items.Eloxine
         {
             [Id] = "Eloxine废弃注射笔",
             [Id + "dsc"] =
-                "由Eloxine出品的废弃注射笔，药液已经打空，只能当垃圾处理。",
+                "一个已经打空的Eloxine注射笔。",
             [Id + "dscmanual"] =
-                "针头锁死、笔身的注入口也一并封死，既不能再用，也灌不进任何液体。",
+                "药液已经打空，由于该笔没有可重复使用的设计，无法替换针头或灌入药液，只能当做垃圾处理。",
         };
 
         private static readonly Dictionary<string, string> En = new Dictionary<string, string>
         {
-            [Id] = "Spent Eloxine Autoinjector",
+            [Id] = "Discarded Eloxine Autoinjector",
             [Id + "dsc"] =
-                "A spent Eloxine autoinjector—the dose is gone and it is only good for disposal.",
+                "A spent Eloxine autoinjector.",
             [Id + "dscmanual"] =
-                "The needle is locked out and the fill port is sealed: it cannot be used again, " +
-                "and no liquid can be put into it.",
+                "The medication has been fully discharged. As this autoinjector is not designed " +
+                "to be reusable, the needle cannot be replaced and it cannot be refilled; it can " +
+                "only be disposed of as waste.",
         };
 
         public static void Register()

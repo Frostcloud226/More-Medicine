@@ -22,23 +22,23 @@ namespace more_medicine.Items.Eloxine
         {
             [Id] = "Eloxine重组凝血因子Ⅶ注射笔",
             [Id + "dsc"] =
-                "由Eloxine出品的重组凝血因子Ⅶ注射笔，用于快速控制大型内出血。",
+                "由Eloxine出品的重组凝血因子Ⅶ注射笔。",
             [Id + "dscmanual"] =
-                "说明书上有写：内出血时任意部位注射均可，约半分钟把内出血压到轻微；" +
+                "容量10mL。内出血时任意部位注射均可，约半分钟把内出血压到轻微；" +
                 "外出血须直接扎在出血部位，效果较慢且有限。" +
-                "没有内出血、或外出血时扎错部位，会显著升高血液粘稠与中风风险。稀缺急救物资，勿作日常消耗。",
+                "没有内出血、或外出血时扎错部位，会显著升高血液粘稠与中风风险。",
         };
 
         private static readonly Dictionary<string, string> En = new Dictionary<string, string>
         {
             [Id] = "Eloxine Recombinant Coagulation Factor VII Autoinjector",
             [Id + "dsc"] =
-                "An Eloxine recombinant factor VII autoinjector for rapid control of major internal bleeding.",
+                "A recombinant factor VII autoinjector manufactured by Eloxine.",
             [Id + "dscmanual"] =
-                "The manual says: inject anywhere for internal bleeding (controlled to mild in about 30 seconds); " +
-                "for external bleeding inject directly into the bleeding limb (slower and limited). " +
-                "If there is no internal bleeding, or the wrong site is used for external bleeding, " +
-                "blood viscosity and stroke risk rise sharply. Rare emergency stock—not for routine use.",
+                "10 mL capacity. For internal bleeding, inject anywhere—controlled to mild in about " +
+                "30 seconds; for external bleeding inject directly into the bleeding limb (slower and " +
+                "limited). With no internal bleeding, or the wrong site for external bleeding, blood " +
+                "viscosity and stroke risk rise sharply.",
         };
 
         public static void Register()

@@ -30,10 +30,10 @@ namespace more_medicine.Items.Eloxine
             [Id] = "Eloxine肾上腺素野外急救注射笔",
             // dsc = 默认显示的摘要；dscmanual = 按住 Shift 展开的说明书（补丁见 ItemRegistrarPatches）。
             [Id + "dsc"] =
-                "由Eloxine出品的肾上腺素野外急救注射笔，用于野外紧急对抗休克与心搏骤停。",
+                "由Eloxine出品的肾上腺素野外急救注射笔。",
             [Id + "dscmanual"] =
-                "说明书上有写请向大腿注射，大臂不建议（效果减半），" +
-                "肢体末端与头部也不建议（效果减半并有额外风险）。",
+                "容量10mL。用于野外紧急对抗休克与心搏骤停；建议向躯干或大腿注射，" +
+                "大臂与肢体末端药效减半、注射处肌肉受损；头部药效减半且有额外风险。",
             // 全系共用的展开提示词条（进 lang.other）。
             ["eloxine_shifthint"] = "（按住 Shift 展开说明书）",
         };
@@ -42,12 +42,11 @@ namespace more_medicine.Items.Eloxine
         {
             [Id] = "Eloxine Field Emergency Epinephrine Autoinjector",
             [Id + "dsc"] =
-                "A field emergency epinephrine autoinjector by Eloxine for fighting shock and " +
-                "cardiac arrest in the field.",
+                "A field emergency epinephrine autoinjector manufactured by Eloxine.",
             [Id + "dscmanual"] =
-                "The manual says: inject into the thigh. The upper arm is not recommended " +
-                "(halved effect); distal extremities and the head are also not recommended " +
-                "(halved effect with extra risk).",
+                "10 mL capacity. For fighting shock and cardiac arrest in the field; inject into " +
+                "the torso or thigh. The upper arm and distal extremities halve the effect and " +
+                "damage the injection-site muscle. The head halves the effect with extra risk.",
             ["eloxine_shifthint"] = "(Hold Shift to expand the manual)",
         };
 

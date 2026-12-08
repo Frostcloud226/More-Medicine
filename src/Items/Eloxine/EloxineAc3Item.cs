@@ -30,22 +30,21 @@ namespace more_medicine.Items.Eloxine
         {
             [Id] = "Eloxine AC3型兴奋剂注射笔",
             [Id + "dsc"] =
-                "由Eloxine出品的AC3型兴奋剂注射笔，市售民用提神，提供 5 分钟精力。",
+                "由Eloxine出品的AC3型兴奋剂注射笔。",
             [Id + "dscmanual"] =
-                "不会推高肾上腺素或血氧。说明书上有写请向躯干、大臂或大腿注射，其它部位药效减半；" +
-                "无论注射何处，该部位肌肉都会受到一过性损伤。比制式战斗笔便宜，也更容易见到。",
+                "容量10mL。建议向躯干、上臂或大腿注射，其它部位药效减半；" +
+                "注射部位肌肉会受到一过性损伤。",
         };
 
         private static readonly Dictionary<string, string> En = new Dictionary<string, string>
         {
-            [Id] = "Eloxine AC3 Stimulant Autoinjector",
+            [Id] = "Eloxine AC3-Type Stimulant Autoinjector",
             [Id + "dsc"] =
-                "An AC3 stimulant autoinjector by Eloxine—a civilian pick-me-up that grants " +
-                "5 minutes of energized state.",
+                "An AC3-type stimulant autoinjector manufactured by Eloxine.",
             [Id + "dscmanual"] =
-                "It does not spike adrenaline or blood oxygen. Inject into the torso, upper arm, " +
-                "or thigh; other sites halve the effect. The injected limb always takes a brief " +
-                "muscle hit. Cheaper and more common than the standard combat pen.",
+                "10 mL capacity. It is recommended to inject into the torso, upper arm, or thigh; " +
+                "injecting into other sites halves the effect. The muscle at the injection site " +
+                "will sustain transient damage.",
         };
 
         public static void Register()

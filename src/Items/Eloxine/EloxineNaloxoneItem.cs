@@ -22,21 +22,21 @@ namespace more_medicine.Items.Eloxine
         {
             [Id] = "Eloxine盐酸纳洛酮应急注射笔",
             [Id + "dsc"] =
-                "由Eloxine出品的盐酸纳洛酮应急注射笔，用于阿片类药物过量的紧急拮抗。",
+                "由Eloxine出品的盐酸纳洛酮应急注射笔。",
             [Id + "dscmanual"] =
-                "说明书上有写请向大腿或大臂注射，肢体末端与头部不建议注射（效果减半并有额外风险）；" +
-                "体内没有阿片时不要使用，耐受者使用后可能出现急性戒断。",
+                "容量10mL。用于阿片类药物过量的紧急拮抗；建议向躯干、上臂或大腿注射，" +
+                "肢体末端与头部药效减半并有额外风险。体内没有阿片时勿用，耐受者可能出现急性戒断。",
         };
 
         private static readonly Dictionary<string, string> En = new Dictionary<string, string>
         {
             [Id] = "Eloxine Emergency Naloxone Autoinjector",
             [Id + "dsc"] =
-                "An emergency naloxone autoinjector by Eloxine for reversing opioid overdose.",
+                "An emergency naloxone autoinjector manufactured by Eloxine.",
             [Id + "dscmanual"] =
-                "The manual says: inject into the thigh or upper arm. Distal extremities and the head " +
-                "are not recommended (halved effect with extra risk). Do not use when no opioids are present; " +
-                "tolerant patients may suffer acute withdrawal after use.",
+                "10 mL capacity. For reversing opioid overdose; inject into the torso, upper arm, " +
+                "or thigh. Distal extremities and the head halve the effect with extra risk. " +
+                "Do not use when no opioids are present; tolerant users may suffer acute withdrawal.",
         };
 
         public static void Register()
