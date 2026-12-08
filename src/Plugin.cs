@@ -5,6 +5,8 @@ using HarmonyLib;
 using more_medicine.Items.Aegis;
 using more_medicine.Items.Draine;
 using more_medicine.Items.Eloxine;
+using more_medicine.Items.Nitroprusside;
+using more_medicine.Items.Veltorine;
 
 namespace more_medicine
 {
@@ -27,12 +29,21 @@ namespace more_medicine
             EloxineNaloxoneItem.Register();
             EloxineFactor7Item.Register();
             EloxineAc3Item.Register();
+            EloxineAc4Item.Register();
 
             // Draine 预装注射器系列：整张表批量注册（药液 / 名字 / 价值 / 简介 / 说明见定义表）。
             DraineSyringeSeries.Register();
 
             // Aegis 药用小瓶系列（安瓿瓶 / 西林瓶）：基座 + 批量预灌装 + 开盖 / 存取规则。
             AegisVialSeries.Register();
+
+            // 硝普钠药液行为规则：只能注射、不能口服，短时间注射过多会低血压甚至心脏骤停。
+            // 生产 / 获取途径（迷你桶、Aegis 西林瓶、原版瓶）保持原样不动。
+            NitroprussideSolution.Register();
+
+            // Veltorine 口服药系列：氨氯地平降压药、硫酸阿托品片（板装 14 片）。
+            VeltorineItem.Register();
+            VeltorineAtropineItem.Register();
 
             // 自检：列出实际挂上的补丁。数量为 0 说明注解写法被 Harmony 静默跳过。
             string patched = string.Join(", ", harmony.GetPatchedMethods()
