@@ -1,0 +1,37 @@
+using System.Linq;
+using BepInEx;
+using BepInEx.Logging;
+using HarmonyLib;
+using more_medicine.Items.Eloxine;
+
+namespace more_medicine
+{
+    [BepInPlugin(PluginInfo.PLUGIN_GUID, PluginInfo.PLUGIN_NAME, PluginInfo.PLUGIN_VERSION)]
+    public class Plugin : BaseUnityPlugin
+    {
+        internal static ManualLogSource Log;
+
+        private void Awake()
+        {
+            Log = Logger;
+            Harmony harmony = new Harmony(PluginInfo.PLUGIN_GUID);
+            // PatchAll() 只扫描当前程序集（more_medicine），不会干扰其它 mod。
+            harmony.PatchAll();
+
+            // 新物品在这里挂上定义；补丁与生命周期由 Core.ItemRegistrar 统一驱动。
+            // 所有 Eloxine 笔用尽后都就地变成同一个废弃壳，所以只注册一份。
+            EloxineItem.Register();
+            EloxineWasteItem.Register();
+            EloxineNaloxoneItem.Register();
+            EloxineFactor7Item.Register();
+            EloxineAc3Item.Register();
+
+            // 自检：列出实际挂上的补丁。数量为 0 说明注解写法被 Harmony 静默跳过。
+            string patched = string.Join(", ", harmony.GetPatchedMethods()
+                .Select(m => $"{m.DeclaringType?.Name}::{m.Name}"));
+            Log.LogInfo($"patched {harmony.GetPatchedMethods().Count()} method(s): {patched}");
+
+            Log.LogInfo($"Plugin {PluginInfo.PLUGIN_GUID} is loaded!");
+        }
+    }
+}

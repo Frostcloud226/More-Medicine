@@ -1,0 +1,8 @@
+bin/
+obj/
+game-source/
+Local.props
+docs/设计稿件区/
+*.DotSettings.usr
+*.user
+.minicode/
