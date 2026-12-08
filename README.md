@@ -75,3 +75,10 @@ bin/Debug/netstandard2.1/more_medicine.dll
 | --- | --- |
 | [`docs/新药物/`](docs/新药物/) | 已实装物品的详细介绍（效果、获取、合成） |
 | [`docs/新效果/`](docs/新效果/) | 效果向设计 |
+
+
+## AI参与说明
+本仓库有DeepSeek和Xiaomi MiMo参与
+
+## 开源协议
+本仓库使用 [MIT](LICENSE) 开源协议
