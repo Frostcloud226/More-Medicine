@@ -46,9 +46,10 @@ namespace more_medicine
             // 生产 / 获取途径（迷你桶、Aegis 西林瓶、原版瓶）保持原样不动。
             NitroprussideSolution.Register();
 
-            // Veltorine 口服药系列：氨氯地平降压药、硫酸阿托品片（板装 14 片）。
+            // Veltorine 口服药系列：氨氯地平降压药、硫酸阿托品片、氨甲环酸片（板装 14 片）。
             VeltorineItem.Register();
             VeltorineAtropineItem.Register();
+            VeltorineTranexamicAcidItem.Register();
 
             // 自检：列出实际挂上的补丁。数量为 0 说明注解写法被 Harmony 静默跳过。
             string patched = string.Join(", ", harmony.GetPatchedMethods()
