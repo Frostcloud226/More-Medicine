@@ -65,6 +65,25 @@ namespace more_medicine.Items.Aegis
     /// </summary>
     internal static class AegisBatchDefinitions
     {
+        private const string HeparinNoteZh =
+            "肝素为抗凝药：注射后 60 秒内持续降低血液粘稠度（每剂最多 −40），粘稠度降到 50 以下时肺栓塞会自行解除；" +
+            "代价是全肢体出血风险上升（每剂最多 +15）。正在大出血时慎用。只能注射，口服无效。";
+
+        private const string HeparinNoteEn =
+            "Heparin is an anticoagulant: over 60 seconds after injection it steadily lowers blood viscosity (up to -40); " +
+            "once viscosity falls below 50, pulmonary embolism clears on its own. The cost is increased bleeding in every limb (up to +15). " +
+            "Avoid during active hemorrhage. Injection only; oral use is ineffective.";
+
+        private const string TranexamicAcidNoteZh =
+            "氨甲环酸为抗纤溶药：注射后 30 秒内持续减少内出血（每剂最多 −15）与全肢体出血（每肢最多 −6），不增加血液粘稠度，越早用越好。" +
+            "已有肺栓塞或血液粘稠度 > 70 时禁用——会加重血栓并增加中风风险。只能注射，口服无效（另有口服片剂）。";
+
+        private const string TranexamicAcidNoteEn =
+            "Tranexamic acid is an antifibrinolytic: over 30 seconds after injection it steadily reduces internal bleeding (up to -15) " +
+            "and bleeding in every limb (up to -6 per limb) without raising blood viscosity; earlier is better. " +
+            "Contraindicated with pulmonary embolism or blood viscosity above 70 — it worsens thrombosis and raises stroke risk. " +
+            "Injection only; oral use is ineffective (oral tablets exist separately).";
+
         public static readonly AegisBatchDef[] All =
         {
             new AegisBatchDef("ampoule_morphine")
@@ -726,6 +745,72 @@ namespace more_medicine.Items.Aegis
                 ManualZh = "胶塞未启时：原版注射器或 Draine 预装注射器可进出液体。在物品栏使用可撬开铝盖并拔出胶塞——之后任意容器都能倾倒，但开口瓶会缓慢漏液，且不能再次灌装。",
                 ManualEn = "While the stopper is intact, a plain syringe or a Draine prefilled syringe can enter or leave. Use the item in the inventory to pry off the aluminum cap and pull the stopper; any container can then pour, but the open vial leaks over time and cannot be refilled.",
                 Contents = { new LiquidStack("ringersolution", 100f) },
+            },
+            new AegisBatchDef("ampoule_heparin")
+            {
+                BaseId = AegisRules.AmpouleId,
+                NameZh = "Aegis 肝素注射液（安瓿，25 mL）",
+                NameEn = "Aegis Heparin Injection (Ampoule, 25 mL)",
+                DescZh = "密封安瓿瓶，内装 25 mL 肝素注射液。需在物品栏使用掰断后才能倒出。",
+                DescEn = "A sealed ampoule containing 25 mL of heparin injection. Snap it open in the inventory before pouring.",
+                ManualZh = "未掰断时任何容器都无法取到里面的液体。在物品栏对本物品使用即可掰断；掰断后只能倒出、不能再灌入。" + HeparinNoteZh,
+                ManualEn = "No container can draw liquid while sealed. Use the item in the inventory to snap the neck; once opened it can only pour out, never be refilled. " + HeparinNoteEn,
+                Contents = { new LiquidStack("heparin", 25f) },
+            },
+            new AegisBatchDef("vial50_heparin")
+            {
+                BaseId = AegisRules.Vial50Id,
+                NameZh = "Aegis 肝素注射液（西林瓶，50 mL）",
+                NameEn = "Aegis Heparin Injection (50 mL Vial)",
+                DescZh = "密封多剂量西林瓶，容量 50 mL，预装 肝素注射液。胶塞完好时可用注射器反复抽注。",
+                DescEn = "A sealed 50 mL multi-dose vial pre-filled with heparin injection. While the stopper is intact, a syringe may draw from or inject into it repeatedly.",
+                ManualZh = "胶塞未启时：原版注射器或 Draine 预装注射器可进出液体。在物品栏使用可撬开铝盖并拔出胶塞——之后任意容器都能倾倒，但开口瓶会缓慢漏液。" + HeparinNoteZh,
+                ManualEn = "While the stopper is intact, a plain syringe or a Draine prefilled syringe can enter or leave. Use the item in the inventory to pry off the aluminum cap and pull the stopper; any container can then pour, but the open vial leaks over time. " + HeparinNoteEn,
+                Contents = { new LiquidStack("heparin", 50f) },
+            },
+            new AegisBatchDef("vial_heparin")
+            {
+                BaseId = AegisRules.Vial100Id,
+                NameZh = "Aegis 肝素注射液（西林瓶，100 mL）",
+                NameEn = "Aegis Heparin Injection (100 mL Vial)",
+                DescZh = "密封多剂量西林瓶，容量 100 mL，预装 肝素注射液。胶塞完好时可用注射器反复抽注。",
+                DescEn = "A sealed 100 mL multi-dose vial pre-filled with heparin injection. While the stopper is intact, a syringe may draw from or inject into it repeatedly.",
+                ManualZh = "胶塞未启时：原版注射器或 Draine 预装注射器可进出液体。在物品栏使用可撬开铝盖并拔出胶塞——之后任意容器都能倾倒，但开口瓶会缓慢漏液，且不能再次灌装。" + HeparinNoteZh,
+                ManualEn = "While the stopper is intact, a plain syringe or a Draine prefilled syringe can enter or leave. Use the item in the inventory to pry off the aluminum cap and pull the stopper; any container can then pour, but the open vial leaks over time and cannot be refilled. " + HeparinNoteEn,
+                Contents = { new LiquidStack("heparin", 100f) },
+            },
+            new AegisBatchDef("ampoule_tranexamicacid")
+            {
+                BaseId = AegisRules.AmpouleId,
+                NameZh = "Aegis 氨甲环酸注射液（安瓿，25 mL）",
+                NameEn = "Aegis Tranexamic Acid Injection (Ampoule, 25 mL)",
+                DescZh = "密封安瓿瓶，内装 25 mL 氨甲环酸注射液。需在物品栏使用掰断后才能倒出。",
+                DescEn = "A sealed ampoule containing 25 mL of tranexamic acid injection. Snap it open in the inventory before pouring.",
+                ManualZh = "未掰断时任何容器都无法取到里面的液体。在物品栏对本物品使用即可掰断；掰断后只能倒出、不能再灌入。" + TranexamicAcidNoteZh,
+                ManualEn = "No container can draw liquid while sealed. Use the item in the inventory to snap the neck; once opened it can only pour out, never be refilled. " + TranexamicAcidNoteEn,
+                Contents = { new LiquidStack("tranexamicacid", 25f) },
+            },
+            new AegisBatchDef("vial50_tranexamicacid")
+            {
+                BaseId = AegisRules.Vial50Id,
+                NameZh = "Aegis 氨甲环酸注射液（西林瓶，50 mL）",
+                NameEn = "Aegis Tranexamic Acid Injection (50 mL Vial)",
+                DescZh = "密封多剂量西林瓶，容量 50 mL，预装 氨甲环酸注射液。胶塞完好时可用注射器反复抽注。",
+                DescEn = "A sealed 50 mL multi-dose vial pre-filled with tranexamic acid injection. While the stopper is intact, a syringe may draw from or inject into it repeatedly.",
+                ManualZh = "胶塞未启时：原版注射器或 Draine 预装注射器可进出液体。在物品栏使用可撬开铝盖并拔出胶塞——之后任意容器都能倾倒，但开口瓶会缓慢漏液。" + TranexamicAcidNoteZh,
+                ManualEn = "While the stopper is intact, a plain syringe or a Draine prefilled syringe can enter or leave. Use the item in the inventory to pry off the aluminum cap and pull the stopper; any container can then pour, but the open vial leaks over time. " + TranexamicAcidNoteEn,
+                Contents = { new LiquidStack("tranexamicacid", 50f) },
+            },
+            new AegisBatchDef("vial_tranexamicacid")
+            {
+                BaseId = AegisRules.Vial100Id,
+                NameZh = "Aegis 氨甲环酸注射液（西林瓶，100 mL）",
+                NameEn = "Aegis Tranexamic Acid Injection (100 mL Vial)",
+                DescZh = "密封多剂量西林瓶，容量 100 mL，预装 氨甲环酸注射液。胶塞完好时可用注射器反复抽注。",
+                DescEn = "A sealed 100 mL multi-dose vial pre-filled with tranexamic acid injection. While the stopper is intact, a syringe may draw from or inject into it repeatedly.",
+                ManualZh = "胶塞未启时：原版注射器或 Draine 预装注射器可进出液体。在物品栏使用可撬开铝盖并拔出胶塞——之后任意容器都能倾倒，但开口瓶会缓慢漏液，且不能再次灌装。" + TranexamicAcidNoteZh,
+                ManualEn = "While the stopper is intact, a plain syringe or a Draine prefilled syringe can enter or leave. Use the item in the inventory to pry off the aluminum cap and pull the stopper; any container can then pour, but the open vial leaks over time and cannot be refilled. " + TranexamicAcidNoteEn,
+                Contents = { new LiquidStack("tranexamicacid", 100f) },
             }
         };
     }

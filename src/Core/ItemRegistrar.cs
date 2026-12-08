@@ -105,6 +105,9 @@ namespace more_medicine.Core
             {
                 EnsureLocale(item);
             }
+
+            // 新增药液等非物品词条也在这里统一补回去。
+            LocaleExtras.Apply();
         }
 
         public static void RefreshNamesAll()

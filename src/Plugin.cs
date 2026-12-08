@@ -5,6 +5,7 @@ using HarmonyLib;
 using more_medicine.Items.Aegis;
 using more_medicine.Items.Draine;
 using more_medicine.Items.Eloxine;
+using more_medicine.Items.Hemostasis;
 using more_medicine.Items.Nitroprusside;
 using more_medicine.Items.Veltorine;
 
@@ -30,6 +31,10 @@ namespace more_medicine
             EloxineFactor7Item.Register();
             EloxineAc3Item.Register();
             EloxineAc4Item.Register();
+
+            // 本模组新增药液：肝素 / 氨甲环酸。必须先注册进 Liquids.Registry，
+            // 下面的 Aegis / Draine 系列在注册时会用它校验预装药液。
+            MoreLiquids.Register();
 
             // Draine 预装注射器系列：整张表批量注册（药液 / 名字 / 价值 / 简介 / 说明见定义表）。
             DraineSyringeSeries.Register();

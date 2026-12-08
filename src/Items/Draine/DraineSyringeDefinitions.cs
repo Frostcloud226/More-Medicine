@@ -53,6 +53,25 @@ namespace more_medicine.Items.Draine
     /// </summary>
     internal static class DraineSyringeDefinitions
     {
+        private const string HeparinNoteZh =
+            "肝素为抗凝药：注射后 60 秒内持续降低血液粘稠度（每剂最多 −40），粘稠度降到 50 以下时肺栓塞会自行解除；" +
+            "代价是全肢体出血风险上升（每剂最多 +15）。正在大出血时慎用。只能注射，口服无效。";
+
+        private const string HeparinNoteEn =
+            "Heparin is an anticoagulant: over 60 seconds after injection it steadily lowers blood viscosity (up to -40); " +
+            "once viscosity falls below 50, pulmonary embolism clears on its own. The cost is increased bleeding in every limb (up to +15). " +
+            "Avoid during active hemorrhage. Injection only; oral use is ineffective.";
+
+        private const string TranexamicAcidNoteZh =
+            "氨甲环酸为抗纤溶药：注射后 30 秒内持续减少内出血（每剂最多 −15）与全肢体出血（每肢最多 −6），不增加血液粘稠度，越早用越好。" +
+            "已有肺栓塞或血液粘稠度 > 70 时禁用——会加重血栓并增加中风风险。只能注射，口服无效（另有口服片剂）。";
+
+        private const string TranexamicAcidNoteEn =
+            "Tranexamic acid is an antifibrinolytic: over 30 seconds after injection it steadily reduces internal bleeding (up to -15) " +
+            "and bleeding in every limb (up to -6 per limb) without raising blood viscosity; earlier is better. " +
+            "Contraindicated with pulmonary embolism or blood viscosity above 70 — it worsens thrombosis and raises stroke risk. " +
+            "Injection only; oral use is ineffective (oral tablets exist separately).";
+
         public static readonly DraineSyringeDef[] All =
         {
             new DraineSyringeDef("draine_antivenom")
@@ -234,6 +253,26 @@ namespace more_medicine.Items.Draine
                 ManualZh = "抽取后对准肢体注射即可；整支 100mL 可分次使用，剩余药液会一直留在针筒里。打空后针筒会变回普通空注射器，可以重新灌装。",
                 ManualEn = "Draw and inject into a limb. The full 100mL may be used in several doses; the rest stays in the barrel. Once emptied, the barrel turns back into a plain empty syringe that can be refilled.",
                 Contents = { new LiquidStack("amiodarone", 100f) },
+            },
+            new DraineSyringeDef("draine_heparin")
+            {
+                NameZh = "Draine肝素预装注射器",
+                NameEn = "Draine Prefilled Heparin Syringe",
+                DescZh = "Draine出品的预装肝素注射器，预灌装有100 mL肝素。",
+                DescEn = "A prefilled heparin syringe by Draine, factory-filled with 100 mL of heparin.",
+                ManualZh = "抽取后对准肢体注射即可；整支 100mL 可分次使用，剩余药液会一直留在针筒里。打空后针筒会变回普通空注射器，可以重新灌装。" + HeparinNoteZh,
+                ManualEn = "Draw and inject into a limb. The full 100mL may be used in several doses; the rest stays in the barrel. Once emptied, the barrel turns back into a plain empty syringe that can be refilled. " + HeparinNoteEn,
+                Contents = { new LiquidStack("heparin", 100f) },
+            },
+            new DraineSyringeDef("draine_tranexamicacid")
+            {
+                NameZh = "Draine氨甲环酸预装注射器",
+                NameEn = "Draine Prefilled Tranexamic Acid Syringe",
+                DescZh = "Draine出品的预装氨甲环酸注射器，预灌装有100 mL氨甲环酸。",
+                DescEn = "A prefilled tranexamic acid syringe by Draine, factory-filled with 100 mL of tranexamic acid.",
+                ManualZh = "抽取后对准肢体注射即可；整支 100mL 可分次使用，剩余药液会一直留在针筒里。打空后针筒会变回普通空注射器，可以重新灌装。" + TranexamicAcidNoteZh,
+                ManualEn = "Draw and inject into a limb. The full 100mL may be used in several doses; the rest stays in the barrel. Once emptied, the barrel turns back into a plain empty syringe that can be refilled. " + TranexamicAcidNoteEn,
+                Contents = { new LiquidStack("tranexamicacid", 100f) },
             }
         };
     }
