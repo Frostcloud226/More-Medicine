@@ -46,24 +46,26 @@ namespace more_medicine.Items.Veltorine
                 {
                     [Id] = "Veltorine 硫酸阿托品片",
                     [Id + "dsc"] =
-                        "一板 14 片硫酸阿托品片，每次口服 2 片。抗胆碱能、加快心率；吃多了会口干发热，整板吞下会致命。",
+                        "一板 14 片硫酸阿托品片，每次口服 2 片。抗胆碱能、加快心率；吃多了会口干发热，整板吞下极其危险。",
                     [Id + "dscmanual"] =
                         "只能口服，每次服用消耗 2 片。每次服药会轻微口干，并把心率抬到 95 以上。" +
                         "5 分钟内累计吃到 7 片：全身发热（体温升到约 38.6 ℃），口渴与心率进一步加重。" +
                         "同一窗口内累计 10 片：心率过速（心率抬到 150 以上），发热与口渴继续加重。" +
-                        "同一窗口内整板 14 片：立刻室颤；约 1 分钟后昏迷并出现呼吸抑制，并一直持续到游戏判定死亡。",
+                        "同一窗口内整板 14 片：立刻室颤；约 1 分钟后昏迷并出现呼吸抑制。呼吸抑制最多持续约 1 分钟，" +
+                        "心跳真正停跳就提前结束；昏迷本身约 2 分钟，之后药效解除。",
                     [Id + "_shifthint"] = "（按住 Shift 展开说明书）",
                 },
                 LocaleEn = new Dictionary<string, string>
                 {
                     [Id] = "Veltorine Atropine Sulfate Tablets",
                     [Id + "dsc"] =
-                        "A blister board of 14 atropine sulfate tablets; take 2 at a time by mouth. Anticholinergic and heart-rate raising; overdosing brings dry mouth and fever, and swallowing the whole board is lethal.",
+                        "A blister board of 14 atropine sulfate tablets; take 2 at a time by mouth. Anticholinergic and heart-rate raising; overdosing brings dry mouth and fever, and swallowing the whole board is extremely dangerous.",
                     [Id + "dscmanual"] =
                         "Oral only; each dose consumes 2 tablets. Every dose causes mild dry mouth and pushes the heart rate above 95. " +
                         "7 tablets within 5 minutes: the whole body heats up (core temperature rises to about 38.6 °C), thirst and heart rate worsen. " +
                         "10 tablets in the same window: tachycardia (heart rate above 150), with fever and thirst worsening further. " +
-                        "All 14 tablets in the same window: immediate ventricular fibrillation; about 1 minute later you fall unconscious with respiratory depression that lasts until the game declares death.",
+                        "All 14 tablets in the same window: immediate ventricular fibrillation; about 1 minute later you fall unconscious with respiratory depression. " +
+                        "The respiratory depression lasts up to about 1 minute and ends early once the heart truly stops; the coma itself lasts about 2 minutes, after which the drug releases you.",
                     [Id + "_shifthint"] = "(Hold Shift to expand the manual)",
                 },
                 LootPoolCategory = "drug",

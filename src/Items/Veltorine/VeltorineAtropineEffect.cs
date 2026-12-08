@@ -13,8 +13,13 @@ namespace more_medicine.Items.Veltorine
     /// 300 秒滚动窗口内累计片数分级（同一窗口内的剂量叠加）：
     /// - ≥ 7 片：全身发热，体温推向 38.6 ℃，口渴与心率加重（心率不低于 125）；
     /// - ≥ 10 片：心率过速（心率不低于 150），体温推向 39.4 ℃，口渴进一步加快；
-    /// - ≥ 14 片（整板）：立刻强制室颤；约 60 秒后强制昏迷 + 呼吸抑制，
-    ///   并一直持续到游戏判定死亡。
+    /// - ≥ 14 片（整板）：立刻强制室颤；约 60 秒后昏迷并开始呼吸抑制。
+    ///
+    /// 整板后的代码杀（呼吸抑制）：
+    /// - 从昏迷开始最多持续 60 秒；
+    /// - 心跳真正停跳（heartRate &lt; 20）就提前结束——自动泵可以代替心脏维持循环，
+    ///   之后由游戏自身的心脏骤停 / 脑缺氧判定生死；
+    /// - 昏迷本身固定 120 秒，时间到后不再压制任何字段，heal 等治疗可以正常生效。
     ///
     /// 心率 / 体温都在 LateUpdate 里直接推 Body 的字段（Body.Update 当帧已结算完），
     /// 因此能盖住当帧的生理回落；窗口滑空后组件休眠，把调节交还身体。
@@ -47,6 +52,12 @@ namespace more_medicine.Items.Veltorine
 
         /// <summary>整板吞下后到昏迷的延迟。</summary>
         public const float ComaDelaySeconds = 60f;
+
+        /// <summary>呼吸抑制（代码杀）从昏迷开始最多持续的时间。</summary>
+        public const float RespiratoryDepressionSeconds = 60f;
+
+        /// <summary>整板后的总昏迷时间（从昏迷开始算）。</summary>
+        public const float ComaSeconds = 120f;
 
         /// <summary>呼吸抑制后的呼吸频率；低于 10 会被游戏判定为不能自主呼吸。</summary>
         public const float ComaRespiratoryRate = 8f;
@@ -130,21 +141,46 @@ namespace more_medicine.Items.Veltorine
             tabletTimes.RemoveAll(t => now - t > WindowSeconds);
             float dt = Time.deltaTime;
 
-            // 整板：室颤已经接管循环，不再推心率 / 体温，只等 1 分钟后的昏迷。
+            // 整板：室颤已经接管循环，不再推心率 / 体温。
+            // 等到延迟后进入昏迷，再执行“限时呼吸抑制”的代码杀。
             if (wholeBoardTaken)
             {
-                if (now - wholeBoardTime >= ComaDelaySeconds)
+                float sinceDose = now - wholeBoardTime;
+                if (sinceDose < ComaDelaySeconds)
                 {
-                    if (!comatose)
-                    {
-                        comatose = true;
-                        body.sicknessAmount += 20f;
-                        Plugin.Log?.LogInfo("veltorine atropine: coma + respiratory depression");
-                    }
+                    return;
+                }
 
-                    // 持续压到游戏判定死亡：深昏迷 + 呼吸抑制。
+                float comaElapsed = sinceDose - ComaDelaySeconds;
+
+                if (!comatose)
+                {
+                    comatose = true;
+                    body.sicknessAmount += 20f;
+                    Plugin.Log?.LogInfo("veltorine atropine: coma; respiratory depression begins");
+                }
+
+                // 昏迷固定 2 分钟，期间不让人自己醒来（heal / 醒神手段也压住）。
+                if (comaElapsed < ComaSeconds)
+                {
                     body.consciousness = 0f;
+                }
+
+                // 代码杀只保留呼吸抑制这一段：最多 1 分钟。
+                // 心跳真正停跳（heartRate < 20）就提前结束——自动泵可以接管循环，
+                // 剩下的交给游戏自身的心脏骤停 / 脑缺氧判定。
+                bool depressionWindow = comaElapsed < RespiratoryDepressionSeconds;
+                if (depressionWindow && !body.inCardiacArrest)
+                {
                     body.respiratoryRate = Mathf.Min(body.respiratoryRate, ComaRespiratoryRate);
+                }
+
+                // 2 分钟昏迷结束，代码杀完全结束，不再碰任何字段。
+                // 同时清掉这一轮状态，之后拿到新的一板仍能正常触发。
+                if (comaElapsed >= ComaSeconds)
+                {
+                    Plugin.Log?.LogInfo("veltorine atropine: code-kill over");
+                    ResetEpisode();
                 }
 
                 return;
@@ -202,6 +238,16 @@ namespace more_medicine.Items.Veltorine
 
                 body.thirst = Mathf.Max(-50f, body.thirst - thirstDrain * dt);
             }
+        }
+
+        /// <summary>整板代码杀结束后清掉本轮状态，允许下一板重新触发。</summary>
+        private void ResetEpisode()
+        {
+            wholeBoardTaken = false;
+            wholeBoardTime = 0f;
+            comatose = false;
+            tabletTimes.Clear();
+            enabled = false;
         }
     }
 }
