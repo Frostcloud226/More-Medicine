@@ -7,3 +7,4 @@ docs/设计稿件区/
 *.user
 .minicode/
 .env.*
+.env
