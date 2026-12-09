@@ -14,7 +14,7 @@
 
 为《Casualties Unknown》加入一系列额外的医疗药品，或许是好用，或许是搞怪，谁知道呢（）
 
-拥有 预灌装小药瓶系列、预装注射器系列、注射笔系列、和口服药系列
+拥有 预灌装小药瓶系列、预装注射器系列、注射笔系列、口服药系列、和医疗器械系列、急救耗材系列
 修改了几个药液的类型和实现效果
 
 超50+新物品
@@ -56,7 +56,7 @@ bin/Debug/netstandard2.1/more_medicine.dll
 ## 安装
 
 1. 确认游戏已安装 BepInEx，且能正常进游戏。
-2. 把 `more_medicine.dll` 复制到：
+2. 把 `more_medicine.dll` 放到：
 
    ```
    <游戏根目录>/BepInEx/plugins/more_medicine.dll
@@ -65,6 +65,16 @@ bin/Debug/netstandard2.1/more_medicine.dll
 3. 启动游戏，可在 BepInEx 日志中看到 `more_medicine` 加载与补丁自检信息。
 
 升级时直接覆盖同名 DLL 即可；卸载则删掉该文件。
+
+开发时建议用软链接代替复制，这样 `dotnet build` 覆盖产物后不必再手动粘贴：
+
+```bash
+ln -sf "<仓库>/bin/Debug/netstandard2.1/more_medicine.dll" \
+       "<游戏根目录>/BepInEx/plugins/more_medicine.dll"
+```
+
+注意软链接指向的是 `bin/Debug/`；改用 `-c Release` 构建时要把链接重指到 `bin/Release/netstandard2.1/`。
+游戏只在启动时加载插件，替换 DLL 后需要重启游戏。
 
 ## 注意事项
 

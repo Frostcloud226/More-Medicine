@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Activated carbon sachets, 32x32 pixel art</title>
+  <desc>Two stacked dark charcoal sachets with folded tops and light label bands, the front one marked with a C, 32x32 pixel art on a transparent background.</desc>
+  <g id="back-sachet">
+    <rect x="5" y="3" width="16" height="12" fill="#3d5360"/>
+    <rect x="6" y="4" width="14" height="1" fill="#5a646b"/>
+    <rect x="6" y="5" width="14" height="9" fill="#2b2f33"/>
+    <rect x="7" y="7" width="11" height="2" fill="#dff6fb"/>
+    <rect x="7" y="10" width="4" height="1" fill="#5a646b"/>
+  </g>
+  <g id="front-sachet">
+    <rect x="10" y="13" width="17" height="15" fill="#3d5360"/>
+    <rect x="11" y="14" width="15" height="1" fill="#5a646b"/>
+    <rect x="11" y="15" width="15" height="12" fill="#2b2f33"/>
+    <rect x="11" y="15" width="1" height="12" fill="#5a646b"/>
+    <rect x="12" y="17" width="13" height="5" fill="#dff6fb"/>
+    <rect x="16" y="18" width="3" height="1" fill="#2b2f33"/>
+    <rect x="16" y="19" width="1" height="1" fill="#2b2f33"/>
+    <rect x="16" y="20" width="3" height="1" fill="#2b2f33"/>
+    <rect x="12" y="23" width="5" height="1" fill="#ef6a5c"/>
+  </g>
+</svg>

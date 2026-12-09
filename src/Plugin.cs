@@ -5,6 +5,7 @@ using HarmonyLib;
 using more_medicine.Items.Aegis;
 using more_medicine.Items.Draine;
 using more_medicine.Items.Eloxine;
+using more_medicine.Items.FirstAid;
 using more_medicine.Items.Hemostasis;
 using more_medicine.Items.Lumara;
 using more_medicine.Items.Nitroprusside;
@@ -56,6 +57,10 @@ namespace more_medicine
             // 摄入记录与洗胃结算的 Harmony 补丁在 PatchAll 时已挂上。
             GastricLavageMachine.Register();
             GastricLavageTube.Register();
+
+            // 急救耗材系列：活性炭（口服吸附剂）。洗胃机清「胃」，活性炭吸「毒」，
+            // 共用同一套摄入记录（GastricIngestionTracker），结算互不双份收益。
+            ActivatedCarbon.Register();
 
             // 自检：列出实际挂上的补丁。数量为 0 说明注解写法被 Harmony 静默跳过。
             string patched = string.Join(", ", harmony.GetPatchedMethods()
