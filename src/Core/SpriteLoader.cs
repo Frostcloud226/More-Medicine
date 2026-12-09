@@ -19,12 +19,26 @@ namespace more_medicine.Core
         /// <summary>加载贴图，如 "ampoule" / "ampoule_open" / "vial" / "vial_open"。</summary>
         public static Sprite Load(string key)
         {
+            return Load(key, PixelsPerUnit);
+        }
+
+        /// <summary>
+        /// 按指定 PPU 加载贴图。PPU 越小，同一张贴图在世界里占的尺寸越大
+        /// （32px @ PPU 16 = 2×2 世界单位）。物品栏图标按纹理像素数归一化，
+        /// 不受 PPU 影响；物品的 transform scale 会被游戏在拾取/丢弃时重置，
+        /// 所以「世界尺寸」只能靠 PPU（或改纹理分辨率）调整。
+        /// </summary>
+        public static Sprite Load(string key, float pixelsPerUnit)
+        {
             if (string.IsNullOrEmpty(key))
             {
                 return null;
             }
 
-            if (cache.TryGetValue(key, out Sprite cached) && cached != null)
+            string cacheKey = pixelsPerUnit == PixelsPerUnit
+                ? key
+                : $"{key}@{pixelsPerUnit}";
+            if (cache.TryGetValue(cacheKey, out Sprite cached) && cached != null)
             {
                 return cached;
             }
@@ -52,12 +66,12 @@ namespace more_medicine.Core
                 tex,
                 new Rect(0f, 0f, tex.width, tex.height),
                 new Vector2(0.5f, 0.5f),
-                PixelsPerUnit,
+                pixelsPerUnit,
                 0,
                 SpriteMeshType.FullRect);
 
-            sprite.name = key;
-            cache[key] = sprite;
+            sprite.name = cacheKey;
+            cache[cacheKey] = sprite;
             return sprite;
         }
 

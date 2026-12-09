@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Gastric lavage machine, 32x32 pixel art</title>
+  <desc>Small benchtop gastric lavage pump, 32x32 pixel art: carry handle, LCD panel with perfusion waveform, start and drain buttons, transparent flushing-fluid chamber with level ticks and an analogue pressure gauge.</desc>
+  <g id="handle">
+    <rect x="10" y="4" width="12" height="1" fill="#3d5360"/>
+    <rect x="10" y="5" width="1" height="2" fill="#3d5360"/>
+    <rect x="21" y="5" width="1" height="2" fill="#3d5360"/>
+  </g>
+  <g id="body">
+    <rect x="4" y="7" width="24" height="21" fill="#3d5360"/>
+    <rect x="5" y="8" width="22" height="19" fill="#b9c9d2"/>
+    <rect x="5" y="8" width="22" height="1" fill="#eff8fc"/>
+    <rect x="5" y="9" width="1" height="17" fill="#eff8fc"/>
+    <rect x="26" y="9" width="1" height="17" fill="#8095a1"/>
+    <rect x="5" y="25" width="21" height="1" fill="#8095a1"/>
+  </g>
+  <g id="screen">
+    <rect x="7" y="10" width="12" height="8" fill="#3d5360"/>
+    <rect x="8" y="11" width="10" height="6" fill="#0e2f38"/>
+    <rect x="12" y="12" width="3" height="1" fill="#6fe0c8"/>
+    <rect x="12" y="13" width="1" height="1" fill="#6fe0c8"/>
+    <rect x="14" y="13" width="1" height="1" fill="#6fe0c8"/>
+    <rect x="9" y="14" width="3" height="1" fill="#6fe0c8"/>
+    <rect x="15" y="14" width="3" height="1" fill="#6fe0c8"/>
+    <rect x="9" y="16" width="3" height="1" fill="#2f7d78"/>
+  </g>
+  <g id="buttons">
+    <rect x="19" y="10" width="7" height="4" fill="#3d5360"/>
+    <rect x="20" y="11" width="5" height="1" fill="#f79289"/>
+    <rect x="20" y="12" width="5" height="1" fill="#ef6a5c"/>
+    <rect x="19" y="14" width="7" height="4" fill="#3d5360"/>
+    <rect x="20" y="15" width="5" height="1" fill="#8fd493"/>
+    <rect x="20" y="16" width="5" height="1" fill="#6fbf73"/>
+  </g>
+  <g id="chamber">
+    <rect x="7" y="18" width="10" height="7" fill="#3d5360"/>
+    <rect x="8" y="19" width="8" height="5" fill="#dff6fb"/>
+    <rect x="8" y="20" width="8" height="3" fill="#a8e2f0"/>
+    <rect x="9" y="20" width="1" height="3" fill="#e8fbff"/>
+    <rect x="14" y="19" width="1" height="1" fill="#7fa9ba"/>
+    <rect x="14" y="21" width="1" height="1" fill="#7fa9ba"/>
+    <rect x="14" y="23" width="1" height="1" fill="#7fa9ba"/>
+  </g>
+  <g id="gauge">
+    <rect x="21" y="18" width="3" height="1" fill="#3d5360"/>
+    <rect x="20" y="19" width="5" height="1" fill="#3d5360"/>
+    <rect x="19" y="20" width="7" height="3" fill="#3d5360"/>
+    <rect x="20" y="23" width="5" height="1" fill="#3d5360"/>
+    <rect x="21" y="24" width="3" height="1" fill="#3d5360"/>
+    <rect x="21" y="19" width="3" height="1" fill="#e8fbff"/>
+    <rect x="20" y="20" width="5" height="3" fill="#e8fbff"/>
+    <rect x="21" y="23" width="3" height="1" fill="#e8fbff"/>
+    <rect x="22" y="20" width="1" height="2" fill="#ef6a5c"/>
+    <rect x="22" y="22" width="1" height="1" fill="#3d5360"/>
+  </g>
+</svg>

@@ -6,6 +6,7 @@ using more_medicine.Items.Aegis;
 using more_medicine.Items.Draine;
 using more_medicine.Items.Eloxine;
 using more_medicine.Items.Hemostasis;
+using more_medicine.Items.Lumara;
 using more_medicine.Items.Nitroprusside;
 using more_medicine.Items.Veltorine;
 
@@ -50,6 +51,11 @@ namespace more_medicine
             VeltorineItem.Register();
             VeltorineAtropineItem.Register();
             VeltorineTranexamicAcidItem.Register();
+
+            // Lumara 医疗器械系列：便携式应急洗胃机（可复用主机）+ 一次性管路（耗材）。
+            // 摄入记录与洗胃结算的 Harmony 补丁在 PatchAll 时已挂上。
+            GastricLavageMachine.Register();
+            GastricLavageTube.Register();
 
             // 自检：列出实际挂上的补丁。数量为 0 说明注解写法被 Harmony 静默跳过。
             string patched = string.Join(", ", harmony.GetPatchedMethods()
