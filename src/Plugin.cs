@@ -9,6 +9,7 @@ using more_medicine.Items.FirstAid;
 using more_medicine.Items.Hemostasis;
 using more_medicine.Items.Lumara;
 using more_medicine.Items.Nitroprusside;
+using more_medicine.Items.RouteFixes;
 using more_medicine.Items.Veltorine;
 
 namespace more_medicine
@@ -48,10 +49,17 @@ namespace more_medicine
             // 生产 / 获取途径（迷你桶、Aegis 西林瓶、原版瓶）保持原样不动。
             NitroprussideSolution.Register();
 
-            // Veltorine 口服药系列：氨氯地平降压药、硫酸阿托品片、氨甲环酸片（板装 14 片）。
+            // Veltorine 口服药系列：氨氯地平降压药、硫酸阿托品片、氨甲环酸片、
+            // 昂丹司琼止吐片、布洛芬片（板装 14 片）。
             VeltorineItem.Register();
             VeltorineAtropineItem.Register();
             VeltorineTranexamicAcidItem.Register();
+            VeltorineOndansetronItem.Register();
+            VeltorineIbuprofenItem.Register();
+
+            // 胺碘酮 / 血管加压素口服途径修复：口服置空 + 禁用原版瓶「使用」动作
+            // （补丁在 PatchAll 时已挂上，这里只改 Liquids.Registry 里的 onDrink）。
+            OralRouteFixes.Register();
 
             // Lumara 医疗器械系列：便携式应急洗胃机（可复用主机）+ 一次性管路（耗材）。
             // 摄入记录与洗胃结算的 Harmony 补丁在 PatchAll 时已挂上。
