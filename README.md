@@ -5,6 +5,7 @@
 一个很无聊的《Casualties Unknown》医疗模组。
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Version](https://img.shields.io/badge/version-v1.1.0-brightgreen.svg?style=flat-square)](#)
 [![powered by DeepSeek](https://img.shields.io/badge/powered_by-DeepSeek-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://www.deepseek.com)
 [![powered by Xiaomi Mimo](https://img.shields.io/badge/powered_by-Xiaomi_MiMo-404040?style=flat-square&logo=xiaomi&logoColor=white)](https://mimo.mi.com)
 
@@ -15,9 +16,8 @@
 为《Casualties Unknown》加入一系列额外的医疗药品，或许是好用，或许是搞怪，谁知道呢（）
 
 拥有 预灌装小药瓶系列、预装注射器系列、注射笔系列、口服药系列、和医疗器械系列、急救耗材系列
-修改了几个药液的类型和实现效果
 
-超50+新物品
+拥有100+新物品（其实大部分都是原版药液的预灌装），5+ 新药物和药液
 
 你甚至可以在未知伤亡上掰安瓿awa(?)
 
