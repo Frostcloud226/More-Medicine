@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- chest strap -->
+  <rect x="1" y="12" width="30" height="6" fill="#36424e"/>
+  <rect x="1" y="12" width="30" height="1" fill="#52606c"/>
+  <rect x="3" y="10" width="3" height="10" fill="#222a34"/>
+  <rect x="4" y="11" width="1" height="8" fill="#78848c"/>
+  <rect x="25" y="10" width="3" height="10" fill="#222a34"/>
+  <rect x="26" y="11" width="1" height="8" fill="#78848c"/>
+
+  <!-- monitor body -->
+  <rect x="7" y="7" width="18" height="18" fill="#0a0f14"/>
+  <rect x="8" y="8" width="16" height="16" fill="#2a3642"/>
+  <rect x="8" y="8" width="16" height="1" fill="#465664"/>
+  <rect x="8" y="23" width="16" height="1" fill="#1a222a"/>
+
+  <!-- screen -->
+  <rect x="10" y="10" width="12" height="8" fill="#06140e"/>
+  <polyline points="11,15 13,15 14,13 15,17 16,11 17,16 18,15 20,15" fill="none" stroke="#46ff8c" stroke-width="1"/>
+  <rect x="16" y="12" width="1" height="1" fill="#b4ffc8"/>
+
+  <!-- LED and button -->
+  <rect x="19" y="20" width="2" height="2" fill="#e63c37"/>
+  <rect x="11" y="20" width="5" height="3" fill="#1c262e"/>
+  <rect x="12" y="21" width="3" height="1" fill="#788c96"/>
+
+  <!-- electrode leads -->
+  <path d="M9 25 L7 29 M22 25 L24 29" stroke="#78848c" stroke-width="1" fill="none"/>
+  <ellipse cx="7" cy="30" rx="2" ry="1.5" fill="#b4bec4"/>
+  <ellipse cx="25" cy="30" rx="2" ry="1.5" fill="#b4bec4"/>
+</svg>

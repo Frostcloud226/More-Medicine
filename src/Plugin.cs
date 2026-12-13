@@ -66,6 +66,10 @@ namespace more_medicine
             GastricLavageMachine.Register();
             GastricLavageTube.Register();
 
+            // Lumara 便携式心电监护仪（demo）：可穿戴急救监护胸带，
+            // 心率/血氧/呼吸 + 心跳音/分级报警音 + 小 HUD。
+            EcgMonitor.Register();
+
             // 急救耗材系列：活性炭（口服吸附剂）。洗胃机清「胃」，活性炭吸「毒」，
             // 共用同一套摄入记录（GastricIngestionTracker），结算互不双份收益。
             ActivatedCarbon.Register();

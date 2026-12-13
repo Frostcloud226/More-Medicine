@@ -12,6 +12,14 @@
     <!-- 游戏根目录：请通过环境变量 GameDir 或 dotnet build -p:GameDir=... 提供 -->
     <ManagedDir>$(GameDir)\CasualtiesUnknown_Data\Managed</ManagedDir>
     <BepInExCoreDir>$(GameDir)\BepInEx\core</BepInExCoreDir>
+    <!--
+      关闭 NuGet 审计（NU1900）：本工程没有任何 PackageReference，依赖全部通过 HintPath
+      引用游戏目录里的 DLL，审计无用；而审计每次 restore 都会去刷新漏洞库并写入
+      ~/.local/share/NuGet/http-cache，在只读 HOME（容器 / 沙箱）环境下必然报
+      "Read-only file system ... vuln_index.dat-new"。
+      以后真的引入 NuGet 包、需要漏洞扫描时，用 dotnet build -p:NuGetAudit=true 覆盖即可。
+    -->
+    <NuGetAudit Condition="'$(NuGetAudit)' == ''">false</NuGetAudit>
   </PropertyGroup>
 
   <!-- 未提供 GameDir 时给出明确提示，避免误用相对路径构建 -->
@@ -50,6 +58,10 @@
     </Reference>
     <Reference Include="UnityEngine.UI">
       <HintPath>$(ManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(ManagedDir)\UnityEngine.UIModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.IMGUIModule">
@@ -100,6 +112,8 @@
   <ItemGroup>
     <EmbeddedResource Include="assets\textures\*.png" />
     <None Include="assets\textures\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="assets\audio\*.wav" />
+    <None Include="assets\audio\*.wav" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

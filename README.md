@@ -53,6 +53,25 @@ dotnet build
 bin/Debug/netstandard2.1/more_medicine.dll
 ```
 
+### 关于 `warning NU1900`（可忽略，工程里已规避）
+
+偶尔会看到：
+
+```
+warning NU1900: 获取包漏洞数据时出错: Read-only file system :
+'/home/<user>/.local/share/NuGet/http-cache/.../vuln_index.dat-new'
+```
+
+这是 NuGet 的漏洞审计功能在每次 restore 时都要刷新漏洞库、却写不进 `HOME` 下的
+http-cache 导致的（只读 HOME、容器或沙箱环境常见）。本工程不引用任何 NuGet 包，
+审计没有意义，所以 `more-medicine.csproj` 里已设置 `NuGetAudit=false`。
+若以后引入 NuGet 包并希望恢复扫描，用 `dotnet build -p:NuGetAudit=true` 覆盖即可；
+也可以在构建前把缓存挪到可写目录：
+
+```bash
+NUGET_HTTP_CACHE_PATH="$PWD/.nuget-http-cache" dotnet build
+```
+
 ## 安装
 
 1. 确认游戏已安装 BepInEx，且能正常进游戏。
